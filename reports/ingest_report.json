@@ -1,11 +1,19 @@
 {
-  "ok": [],
+  "ok": [
+    "The Power of Depth for Feedforward Neural Networks",
+    "Benefits of Depth in Neural Networks",
+    "On the Expressive Power of Deep Neural Networks",
+    "Gradient Descent Provably Optimizes Over-parameterized Neural Networks",
+    "A Convergence Theory for Deep Learning via Over-Parameterization",
+    "Fine-Grained Analysis of Optimization and Generalization for Overparameterized Two-Layer Neural Networks",
+    "Neural Tangent Kernel: Convergence and Generalization in Neural Networks",
+    "On Lazy Training in Differentiable Programming",
+    "Exponential Expressivity in Deep Neural Networks through Transient Chaos",
+    "Deep Information Propagation",
+    "The Shattered Gradients Problem: If resnets are the answer, then what is the question?",
+    "Understanding Deep Learning Requires Rethinking Generalization"
+  ],
   "resolved": [],
   "unrecognized": [],
-  "missing": [
-    {
-      "title": "Bro visited his friend",
-      "status": "not_found"
-    }
-  ]
+  "missing": []
 }

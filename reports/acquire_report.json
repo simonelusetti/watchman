@@ -1,13 +1,196 @@
 {
   "results": [
     {
-      "query": "Attention Is All You Need",
-      "status": "already_in_bank",
-      "existing_id": "attention_all_you_need"
+      "query": "The Power of Depth for Feedforward Neural Networks",
+      "status": "found",
+      "pdf": "tmp/power_depth_feedforward_neural_networks.pdf",
+      "content_score": 1.0,
+      "metadata": {
+        "title": "The Power of Depth for Feedforward Neural Networks",
+        "authors": [],
+        "year": null,
+        "venue": "arXiv",
+        "abstract": "",
+        "arxiv_id": "1512.03965",
+        "pdf_url": "https://arxiv.org/pdf/1512.03965",
+        "source": "arxiv"
+      }
     },
     {
-      "query": "Bro visited his friend",
-      "status": "not_found"
+      "query": "Benefits of Depth in Neural Networks",
+      "status": "found",
+      "pdf": "tmp/benefits_depth_neural_networks.pdf",
+      "content_score": 1.0,
+      "metadata": {
+        "title": "Benefits of Depth in Neural Networks",
+        "authors": [],
+        "year": null,
+        "venue": "arXiv",
+        "abstract": "",
+        "arxiv_id": "1602.04485",
+        "pdf_url": "https://arxiv.org/pdf/1602.04485",
+        "source": "arxiv"
+      }
+    },
+    {
+      "query": "On the Expressive Power of Deep Neural Networks",
+      "status": "found",
+      "pdf": "tmp/expressive_power_deep_neural_networks.pdf",
+      "content_score": 1.0,
+      "metadata": {
+        "title": "On the Expressive Power of Deep Neural Networks",
+        "authors": [],
+        "year": null,
+        "venue": "arXiv",
+        "abstract": "",
+        "arxiv_id": "1606.05336",
+        "pdf_url": "https://arxiv.org/pdf/1606.05336",
+        "source": "arxiv"
+      }
+    },
+    {
+      "query": "Gradient Descent Provably Optimizes Over-parameterized Neural Networks",
+      "status": "found",
+      "pdf": "tmp/gradient_descent_provably_optimizes_overparameterized_neural.pdf",
+      "content_score": 1.0,
+      "metadata": {
+        "title": "Gradient Descent Provably Optimizes Over-parameterized Neural Networks",
+        "authors": [],
+        "year": null,
+        "venue": "arXiv",
+        "abstract": "",
+        "arxiv_id": "1810.02054",
+        "pdf_url": "https://arxiv.org/pdf/1810.02054",
+        "source": "arxiv"
+      }
+    },
+    {
+      "query": "A Convergence Theory for Deep Learning via Over-Parameterization",
+      "status": "found",
+      "pdf": "tmp/convergence_theory_deep_learning_overparameterization.pdf",
+      "content_score": 1.0,
+      "metadata": {
+        "title": "A Convergence Theory for Deep Learning via Over-Parameterization",
+        "authors": [],
+        "year": null,
+        "venue": "arXiv",
+        "abstract": "",
+        "arxiv_id": "1811.03962",
+        "pdf_url": "https://arxiv.org/pdf/1811.03962",
+        "source": "arxiv"
+      }
+    },
+    {
+      "query": "Fine-Grained Analysis of Optimization and Generalization for Overparameterized Two-Layer Neural Networks",
+      "status": "found",
+      "pdf": "tmp/finegrained_analysis_optimization_generalization_overparameterized_twolayer.pdf",
+      "content_score": 1.0,
+      "metadata": {
+        "title": "Fine-Grained Analysis of Optimization and Generalization for Overparameterized Two-Layer Neural Networks",
+        "authors": [],
+        "year": null,
+        "venue": "arXiv",
+        "abstract": "",
+        "arxiv_id": "1901.08584",
+        "pdf_url": "https://arxiv.org/pdf/1901.08584",
+        "source": "arxiv"
+      }
+    },
+    {
+      "query": "Neural Tangent Kernel: Convergence and Generalization in Neural Networks",
+      "status": "found",
+      "pdf": "tmp/neural_tangent_kernel_convergence_generalization_neural.pdf",
+      "content_score": 1.0,
+      "metadata": {
+        "title": "Neural Tangent Kernel: Convergence and Generalization in Neural Networks",
+        "authors": [],
+        "year": null,
+        "venue": "arXiv",
+        "abstract": "",
+        "arxiv_id": "1806.07572",
+        "pdf_url": "https://arxiv.org/pdf/1806.07572",
+        "source": "arxiv"
+      }
+    },
+    {
+      "query": "On Lazy Training in Differentiable Programming",
+      "status": "found",
+      "pdf": "tmp/lazy_training_differentiable_programming.pdf",
+      "content_score": 1.0,
+      "metadata": {
+        "title": "On Lazy Training in Differentiable Programming",
+        "authors": [],
+        "year": null,
+        "venue": "arXiv",
+        "abstract": "",
+        "arxiv_id": "1812.07956",
+        "pdf_url": "https://arxiv.org/pdf/1812.07956",
+        "source": "arxiv"
+      }
+    },
+    {
+      "query": "Exponential Expressivity in Deep Neural Networks through Transient Chaos",
+      "status": "found",
+      "pdf": "tmp/exponential_expressivity_deep_neural_networks_transient.pdf",
+      "content_score": 1.0,
+      "metadata": {
+        "title": "Exponential Expressivity in Deep Neural Networks through Transient Chaos",
+        "authors": [],
+        "year": null,
+        "venue": "arXiv",
+        "abstract": "",
+        "arxiv_id": "1606.05340",
+        "pdf_url": "https://arxiv.org/pdf/1606.05340",
+        "source": "arxiv"
+      }
+    },
+    {
+      "query": "Deep Information Propagation",
+      "status": "found",
+      "pdf": "tmp/deep_information_propagation.pdf",
+      "content_score": 1.0,
+      "metadata": {
+        "title": "Deep Information Propagation",
+        "authors": [],
+        "year": null,
+        "venue": "arXiv",
+        "abstract": "",
+        "arxiv_id": "1611.01232",
+        "pdf_url": "https://arxiv.org/pdf/1611.01232",
+        "source": "arxiv"
+      }
+    },
+    {
+      "query": "The Shattered Gradients Problem: If resnets are the answer, then what is the question?",
+      "status": "found",
+      "pdf": "tmp/shattered_gradients_problem_resnets_answer_question.pdf",
+      "content_score": 1.0,
+      "metadata": {
+        "title": "The Shattered Gradients Problem: If resnets are the answer, then what is the question?",
+        "authors": [],
+        "year": null,
+        "venue": "arXiv",
+        "abstract": "",
+        "arxiv_id": "1702.08591",
+        "pdf_url": "https://arxiv.org/pdf/1702.08591",
+        "source": "arxiv"
+      }
+    },
+    {
+      "query": "Understanding Deep Learning Requires Rethinking Generalization",
+      "status": "found",
+      "pdf": "tmp/understanding_deep_learning_requires_rethinking_generalization.pdf",
+      "content_score": 1.0,
+      "metadata": {
+        "title": "Understanding Deep Learning Requires Rethinking Generalization",
+        "authors": [],
+        "year": null,
+        "venue": "arXiv",
+        "abstract": "",
+        "arxiv_id": "1611.03530",
+        "pdf_url": "https://arxiv.org/pdf/1611.03530",
+        "source": "arxiv"
+      }
     }
   ]
 }
