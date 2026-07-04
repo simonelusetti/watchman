@@ -32,12 +32,15 @@ from utils import print_table
 # ---------------------------------------------------------------------------
 
 _spec = importlib.util.spec_from_file_location("acquire", Path(__file__).parent / "acquire.py")
+assert _spec and _spec.loader
 _acq  = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(_acq)
+_spec.loader.exec_module(_acq)  # type: ignore[union-attr]
 
 slugify            = _acq.slugify
 verify_pdf_content = _acq.verify_pdf_content
-THRESHOLD          = _acq.TITLE_SIMILARITY_THRESHOLD
+title_similarity   = _acq.title_similarity
+DOWNLOAD_THRESHOLD = _acq.PDF_CONTENT_THRESHOLD   # 0.75 — guards against wrong downloads
+MANUAL_THRESHOLD   = 0.50  # user placed it intentionally; just need to identify which paper it is
 
 ROOT       = Path(__file__).parent.parent
 TMP        = ROOT / "tmp"
@@ -51,12 +54,21 @@ ING_REPORT = REPORTS / "ingest_report.json"
 # ---------------------------------------------------------------------------
 
 def _best_content_match(pdf: Path, candidates: list[dict]) -> tuple[dict | None, float]:
+    """Match a manually placed PDF against missing entries.
+
+    Tries filename word overlap first (fast, works for full-title stems like
+    'Attention Is All You Need.pdf'). Falls back to PDF content only when the
+    filename score is insufficient.
+    """
+    stem_words = pdf.stem.replace("_", " ").replace("-", " ")
     best, best_score = None, 0.0
     for entry in candidates:
-        _, score = verify_pdf_content(pdf, entry["query"])
+        score = title_similarity(entry["query"], stem_words)
+        if score < MANUAL_THRESHOLD:
+            _, score = verify_pdf_content(pdf, entry["query"])
         if score > best_score:
             best, best_score = entry, score
-    return (best, best_score) if best_score >= THRESHOLD else (None, best_score)
+    return (best, best_score) if best_score >= MANUAL_THRESHOLD else (None, best_score)
 
 
 
@@ -110,16 +122,19 @@ def main() -> None:
     cat_missing      = [r for r in missing_entries        if slugify(r["query"]) not in present]
     cat_unrecognized = [s for s in present                if s not in all_report_slugs]
 
+    def _t(s: str, n: int = 55) -> str:
+        return s if len(s) <= n else s[:n - 1] + "…"
+
     # Step 4: report (skip if nothing to say)
     rows = []
     for r in cat_ok:
-        rows.append((r["query"], "ok", ""))
+        rows.append((_t(r["query"]), "ok", ""))
     for r in cat_resolved:
-        rows.append((r["query"], "resolved", "manually provided"))
+        rows.append((_t(r["query"]), "resolved", "manually provided"))
     for s in cat_unrecognized:
-        rows.append((s, "unrecognized", "not linked to any queue entry, if you purposfully manually provided this isn't a problem"))
+        rows.append((_t(s.replace("_", " ")), "unrecognized", "not in queue — fine if intentional"))
     for r in cat_missing:
-        rows.append((r["query"], "missing", "failed to find the file, manually provide it in tmp/ and rerun ingest.py resolve"))
+        rows.append((_t(r["query"]), "missing", "drop PDF in tmp/ and rerun ingest.py"))
 
     if rows:
         print()

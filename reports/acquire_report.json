@@ -1,194 +1,261 @@
 {
   "results": [
     {
-      "query": "The Power of Depth for Feedforward Neural Networks",
+      "query": "Performance Measures for Information Extraction",
+      "status": "not_found"
+    },
+    {
+      "query": "The Automatic Content Extraction (ACE) Program - Tasks, Data, and Evaluation",
+      "status": "paywalled"
+    },
+    {
+      "query": "Automatic Content Extraction 2008 Evaluation Plan (ACE08)",
+      "status": "not_found"
+    },
+    {
+      "query": "ETER: A New Metric for the Evaluation of Hierarchical Named Entity Recognition",
+      "status": "not_found"
+    },
+    {
+      "query": "Extensive Error Analysis and a Learning-Based Evaluation of Medical Entity Recognition Systems to Approximate User Experience",
       "status": "found",
-      "pdf": "tmp/power_depth_feedforward_neural_networks.pdf",
+      "pdf": "tmp/extensive_error_analysis_learningbased_evaluation_medical.pdf",
       "content_score": 1.0,
       "metadata": {
-        "title": "The Power of Depth for Feedforward Neural Networks",
+        "title": "Extensive Error Analysis and a Learning-Based Evaluation of Medical Entity Recognition Systems to Approximate User Experience",
         "authors": [],
         "year": null,
         "venue": "arXiv",
         "abstract": "",
-        "arxiv_id": "1512.03965",
-        "pdf_url": "https://arxiv.org/pdf/1512.03965",
+        "arxiv_id": "2006.05281",
+        "pdf_url": "https://arxiv.org/pdf/2006.05281",
         "source": "arxiv"
       }
     },
     {
-      "query": "Benefits of Depth in Neural Networks",
+      "query": "WRF: Weighted Rouge-F1 Metric for Entity Recognition",
       "status": "found",
-      "pdf": "tmp/benefits_depth_neural_networks.pdf",
+      "pdf": "tmp/wrf_weighted_rougef1_metric_entity_recognition.pdf",
       "content_score": 1.0,
       "metadata": {
-        "title": "Benefits of Depth in Neural Networks",
-        "authors": [],
-        "year": null,
-        "venue": "arXiv",
+        "title": "WRF: Weighted Rouge-F1 Metric for Entity Recognition",
+        "authors": [
+          "Lukas Weber",
+          "Krishnan Jothi Ramalingam",
+          "Matthias Beyer",
+          "Axel Zimmermann"
+        ],
+        "year": 2023,
+        "venue": "",
+        "abstract": "The continuous progress in Named Entity Recognition allows the identification of complex entities in multiple domains. The traditionally used metrics like precision, recall, and F1-score can only reflect the classification quality of the underlying NER model to a limited extent. Existing metrics do not distinguish between a non-recognition of an entity and a misclassification of an entity. Additionally, the dealing with redundant entities remains unaddressed. We propose WRF, a Weighted Rouge F1 metric for Entity Recognition, to solve the mentioned gaps in currently available metrics. We successfully employ the WRF metric for automotive entity recognition, followed by a comprehensive qualitative and quantitative analysis of the obtained results.",
+        "arxiv_id": null,
+        "doi": "10.18653/v1/2023.eval4nlp-1.1",
+        "pdf_url": "https://aclanthology.org/2023.eval4nlp-1.1.pdf",
+        "source": "openalex"
+      }
+    },
+    {
+      "query": "Evaluating Sequence Labeling on the Basis of Information Content",
+      "status": "found",
+      "pdf": "tmp/evaluating_sequence_labeling_basis_information_content.pdf",
+      "content_score": 0.8333333333333334,
+      "metadata": {
+        "title": "Evaluating Sequence Labeling on the basis of Information Theory",
+        "authors": [
+          "Enrique Amig\u00f3",
+          "Elena \u00c1lvarez Mellado",
+          "Julio Gonzalo",
+          "Jorge Carrillo\u2010de\u2010Albornoz"
+        ],
+        "year": 2025,
+        "venue": "",
+        "abstract": "Various metrics exist for evaluating sequence labeling problems (strict span matching, token oriented metrics, token concurrence in sequences, etc.), each of them focusing on certain aspects of the task.In this paper, we define a comprehensive set of formal properties that captures the strengths and weaknesses of the existing metric families and prove that none of them is able to satisfy all properties simultaneously.We argue that it is necessary to measure how much information (correct or noisy) each token in the sequence contributes depending on different aspects such as sequence length, number of tokens annotated by the system, token specificity, etc.On this basis, we introduce the Sequence Labelling Information Contrast Model (SL-ICM), a novel metric based on information theory for evaluating sequence labeling tasks.Our formal analysis and experimentation show that the proposed metric satisfies all properties simultaneously.",
+        "arxiv_id": null,
+        "doi": "10.18653/v1/2025.acl-long.1351",
+        "pdf_url": "https://aclanthology.org/2025.acl-long.1351.pdf",
+        "source": "openalex"
+      }
+    },
+    {
+      "query": "Comparative Evaluation of Boundary-Relaxed Annotation for Entity Linking Performance",
+      "status": "found",
+      "pdf": "tmp/comparative_evaluation_boundaryrelaxed_annotation_entity_linking.pdf",
+      "content_score": 1.0,
+      "metadata": {
+        "title": "Comparative evaluation of boundary-relaxed annotation for Entity Linking performance",
+        "authors": [
+          "Gabriel Herman Bernardim Andrade",
+          "Shuntaro Yada",
+          "Eiji Aramaki"
+        ],
+        "year": 2023,
+        "venue": "",
+        "abstract": "Entity Linking performance has a strong reliance on having a large quantity of high-quality annotated training data available. Yet, manual annotation of named entities, especially their boundaries, is ambiguous, error-prone, and raises many inconsistencies between annotators. While imprecise boundary annotation can degrade a model's performance, there are applications where accurate extraction of entities' surface form is not necessary. For those cases, a lenient annotation guideline could relieve the annotators' workload and speed up the process. This paper presents a case study designed to verify the feasibility of such annotation process and evaluate the impact of boundary-relaxed annotation in an Entity Linking pipeline. We first generate a set of noisy versions of the widely used AIDA CoNLL-YAGO dataset by expanding the boundaries subsets of annotated entity mentions and then train three Entity Linking models on this data and evaluate the relative impact of imprecise annotation on entity recognition and disambiguation performances. We demonstrate that the magnitude of effects caused by noise in the Named Entity Recognition phase is dependent on both model complexity and noise ratio, while Entity Disambiguation components are susceptible to entity boundary imprecision due to strong vocabulary dependency.",
+        "arxiv_id": null,
+        "doi": "10.18653/v1/2023.acl-long.458",
+        "pdf_url": "https://aclanthology.org/2023.acl-long.458.pdf",
+        "source": "openalex"
+      }
+    },
+    {
+      "query": "SemEval-2013 Task 9: Extraction of Drug-Drug Interactions from Biomedical Texts (DDIExtraction 2013)",
+      "status": "found",
+      "pdf": "tmp/semeval2013_task_9_extraction_drugdrug_interactions.pdf",
+      "content_score": 1.0,
+      "metadata": {
+        "title": "SemEval-2013 Task 9 : Extraction of Drug-Drug Interactions from Biomedical Texts (DDIExtraction 2013)",
+        "authors": [
+          "Isabel Segura-Bedmar",
+          "Paloma Mart\u00ednez",
+          "Mar\u00eda Herrero-Zazo"
+        ],
+        "year": 2013,
+        "venue": "SemEval@NAACL-HLT",
         "abstract": "",
-        "arxiv_id": "1602.04485",
-        "pdf_url": "https://arxiv.org/pdf/1602.04485",
+        "acl_id": "S13-2056",
+        "pdf_url": "https://aclanthology.org/S13-2056.pdf",
+        "source": "acl_anthology"
+      }
+    },
+    {
+      "query": "Evaluating and Combining Named Entity Recognition Systems",
+      "status": "found",
+      "pdf": "tmp/evaluating_combining_named_entity_recognition_systems.pdf",
+      "content_score": 0.8333333333333334,
+      "metadata": {
+        "title": "Evaluating and Combining Name Entity Recognition Systems",
+        "authors": [
+          "Ridong Jiang",
+          "Rafael E. Banchs",
+          "Haizhou Li"
+        ],
+        "year": 2016,
+        "venue": "",
+        "abstract": "Name entity recognition (NER) is an important subtask in natural language processing. Various NER systems have been developed in the last decade. They may target for different domains, employ different methodologies, work on different languages, detect different types of entities, and support different inputs and output formats. These conditions make it difficult for a user to select the right NER tools for a specific task. Motivated by the need of NER tools in our research work, we select several publicly available and well-established NER tools to validate their outputs against both Wikipedia gold standard corpus and a small set of manually annotated documents. All the evaluations show consistent results on the selected tools. Finally, we constructed a hybrid NER tool by combining the best performing tools for the domains of our interest.",
+        "arxiv_id": null,
+        "doi": "10.18653/v1/w16-2703",
+        "pdf_url": "https://www.aclweb.org/anthology/W16-2703.pdf",
+        "source": "openalex"
+      }
+    },
+    {
+      "query": "A Human Subject Study of Named Entity Recognition (NER) in Conversational Music Recommendation Queries",
+      "status": "found",
+      "pdf": "tmp/human_subject_study_named_entity_recognition.pdf",
+      "content_score": 1.0,
+      "metadata": {
+        "title": "A Human Subject Study of Named Entity Recognition (NER) in Conversational Music Recommendation Queries",
+        "authors": [
+          "Elena V. Epure",
+          "Romain Hennequin"
+        ],
+        "year": 2023,
+        "venue": "arXiv",
+        "abstract": "We conducted a human subject study of named entity recognition on a noisy corpus of conversational music recommendation queries, with many irregular and novel named entities. We evaluated the human NER linguistic behaviour in these challenging conditions and compared it with the most common NER systems nowadays, fine-tuned transformers. Our goal was to learn about the task to guide the design of better evaluation methods and NER algorithms. The results showed that NER in our context was quite hard for both human and algorithms under a strict evaluation schema; humans had higher precision, while the model higher recall because of entity exposure especially during pre-training; and entity types had different error patterns (e.g. frequent typing errors for artists). The released corpus goes beyond predefined frames of interaction and can support future work in conversational music recommendation.",
+        "arxiv_id": "2303.06944",
+        "pdf_url": "https://arxiv.org/pdf/2303.06944v1",
         "source": "arxiv"
       }
     },
     {
-      "query": "On the Expressive Power of Deep Neural Networks",
+      "query": "Named Entity Recognition: Fallacies, Challenges and Opportunities",
+      "status": "not_found"
+    },
+    {
+      "query": "Fine-Grained Error Analysis and Fair Evaluation of Labeled Spans",
       "status": "found",
-      "pdf": "tmp/expressive_power_deep_neural_networks.pdf",
+      "pdf": "tmp/finegrained_error_analysis_fair_evaluation_labeled.pdf",
       "content_score": 1.0,
       "metadata": {
-        "title": "On the Expressive Power of Deep Neural Networks",
+        "title": "Fine-Grained Error Analysis and Fair Evaluation of Labeled Spans",
+        "authors": [
+          "Katrin Ortmann"
+        ],
+        "year": 2022,
+        "venue": "LREC",
+        "abstract": "",
+        "acl_id": "2022.lrec-1.150",
+        "pdf_url": "https://aclanthology.org/2022.lrec-1.150.pdf",
+        "source": "acl_anthology"
+      }
+    },
+    {
+      "query": "CoNLL#: Fine-grained Error Analysis and a Corrected Test Set for CoNLL-03 English",
+      "status": "found",
+      "pdf": "tmp/conll_finegrained_error_analysis_corrected_test.pdf",
+      "content_score": 1.0,
+      "metadata": {
+        "title": "CoNLL#: Fine-grained Error Analysis and a Corrected Test Set for CoNLL-03 English",
         "authors": [],
         "year": null,
         "venue": "arXiv",
         "abstract": "",
-        "arxiv_id": "1606.05336",
-        "pdf_url": "https://arxiv.org/pdf/1606.05336",
+        "arxiv_id": "2405.11865",
+        "pdf_url": "https://arxiv.org/pdf/2405.11865",
         "source": "arxiv"
       }
     },
     {
-      "query": "Gradient Descent Provably Optimizes Over-parameterized Neural Networks",
+      "query": "Annotation Errors and NER: A Study with OntoNotes 5.0",
       "status": "found",
-      "pdf": "tmp/gradient_descent_provably_optimizes_overparameterized_neural.pdf",
+      "pdf": "tmp/annotation_errors_ner_study_ontonotes_50.pdf",
       "content_score": 1.0,
       "metadata": {
-        "title": "Gradient Descent Provably Optimizes Over-parameterized Neural Networks",
+        "title": "Annotation Errors and NER: A Study with OntoNotes 5.0",
         "authors": [],
         "year": null,
         "venue": "arXiv",
         "abstract": "",
-        "arxiv_id": "1810.02054",
-        "pdf_url": "https://arxiv.org/pdf/1810.02054",
+        "arxiv_id": "2406.19172",
+        "pdf_url": "https://arxiv.org/pdf/2406.19172",
         "source": "arxiv"
       }
     },
     {
-      "query": "A Convergence Theory for Deep Learning via Over-Parameterization",
+      "query": "Semantic F1 Scores: Fair Evaluation Under Fuzzy Class Boundaries",
       "status": "found",
-      "pdf": "tmp/convergence_theory_deep_learning_overparameterization.pdf",
+      "pdf": "tmp/semantic_f1_scores_fair_evaluation_fuzzy.pdf",
       "content_score": 1.0,
       "metadata": {
-        "title": "A Convergence Theory for Deep Learning via Over-Parameterization",
+        "title": "Semantic F1 Scores: Fair Evaluation Under Fuzzy Class Boundaries",
         "authors": [],
         "year": null,
         "venue": "arXiv",
         "abstract": "",
-        "arxiv_id": "1811.03962",
-        "pdf_url": "https://arxiv.org/pdf/1811.03962",
+        "arxiv_id": "2509.21633",
+        "pdf_url": "https://arxiv.org/pdf/2509.21633",
         "source": "arxiv"
       }
     },
     {
-      "query": "Fine-Grained Analysis of Optimization and Generalization for Overparameterized Two-Layer Neural Networks",
+      "query": "Generalisation in Named Entity Recognition: A Quantitative Analysis",
       "status": "found",
-      "pdf": "tmp/finegrained_analysis_optimization_generalization_overparameterized_twolayer.pdf",
+      "pdf": "tmp/generalisation_named_entity_recognition_quantitative_analysis.pdf",
       "content_score": 1.0,
       "metadata": {
-        "title": "Fine-Grained Analysis of Optimization and Generalization for Overparameterized Two-Layer Neural Networks",
+        "title": "Generalisation in Named Entity Recognition: A Quantitative Analysis",
         "authors": [],
         "year": null,
         "venue": "arXiv",
         "abstract": "",
-        "arxiv_id": "1901.08584",
-        "pdf_url": "https://arxiv.org/pdf/1901.08584",
+        "arxiv_id": "1701.02877",
+        "pdf_url": "https://arxiv.org/pdf/1701.02877",
         "source": "arxiv"
       }
     },
     {
-      "query": "Neural Tangent Kernel: Convergence and Generalization in Neural Networks",
+      "query": "Familiarity: Better Evaluation of Zero-Shot Named Entity Recognition by Quantifying Label Shifts in Synthetic Training Data",
       "status": "found",
-      "pdf": "tmp/neural_tangent_kernel_convergence_generalization_neural.pdf",
+      "pdf": "tmp/familiarity_better_evaluation_zeroshot_named_entity.pdf",
       "content_score": 1.0,
       "metadata": {
-        "title": "Neural Tangent Kernel: Convergence and Generalization in Neural Networks",
+        "title": "Familiarity: Better Evaluation of Zero-Shot Named Entity Recognition by Quantifying Label Shifts in Synthetic Training Data",
         "authors": [],
         "year": null,
         "venue": "arXiv",
         "abstract": "",
-        "arxiv_id": "1806.07572",
-        "pdf_url": "https://arxiv.org/pdf/1806.07572",
-        "source": "arxiv"
-      }
-    },
-    {
-      "query": "On Lazy Training in Differentiable Programming",
-      "status": "found",
-      "pdf": "tmp/lazy_training_differentiable_programming.pdf",
-      "content_score": 1.0,
-      "metadata": {
-        "title": "On Lazy Training in Differentiable Programming",
-        "authors": [],
-        "year": null,
-        "venue": "arXiv",
-        "abstract": "",
-        "arxiv_id": "1812.07956",
-        "pdf_url": "https://arxiv.org/pdf/1812.07956",
-        "source": "arxiv"
-      }
-    },
-    {
-      "query": "Exponential Expressivity in Deep Neural Networks through Transient Chaos",
-      "status": "found",
-      "pdf": "tmp/exponential_expressivity_deep_neural_networks_transient.pdf",
-      "content_score": 1.0,
-      "metadata": {
-        "title": "Exponential Expressivity in Deep Neural Networks through Transient Chaos",
-        "authors": [],
-        "year": null,
-        "venue": "arXiv",
-        "abstract": "",
-        "arxiv_id": "1606.05340",
-        "pdf_url": "https://arxiv.org/pdf/1606.05340",
-        "source": "arxiv"
-      }
-    },
-    {
-      "query": "Deep Information Propagation",
-      "status": "found",
-      "pdf": "tmp/deep_information_propagation.pdf",
-      "content_score": 1.0,
-      "metadata": {
-        "title": "Deep Information Propagation",
-        "authors": [],
-        "year": null,
-        "venue": "arXiv",
-        "abstract": "",
-        "arxiv_id": "1611.01232",
-        "pdf_url": "https://arxiv.org/pdf/1611.01232",
-        "source": "arxiv"
-      }
-    },
-    {
-      "query": "The Shattered Gradients Problem: If resnets are the answer, then what is the question?",
-      "status": "found",
-      "pdf": "tmp/shattered_gradients_problem_resnets_answer_question.pdf",
-      "content_score": 1.0,
-      "metadata": {
-        "title": "The Shattered Gradients Problem: If resnets are the answer, then what is the question?",
-        "authors": [],
-        "year": null,
-        "venue": "arXiv",
-        "abstract": "",
-        "arxiv_id": "1702.08591",
-        "pdf_url": "https://arxiv.org/pdf/1702.08591",
-        "source": "arxiv"
-      }
-    },
-    {
-      "query": "Understanding Deep Learning Requires Rethinking Generalization",
-      "status": "found",
-      "pdf": "tmp/understanding_deep_learning_requires_rethinking_generalization.pdf",
-      "content_score": 1.0,
-      "metadata": {
-        "title": "Understanding Deep Learning Requires Rethinking Generalization",
-        "authors": [],
-        "year": null,
-        "venue": "arXiv",
-        "abstract": "",
-        "arxiv_id": "1611.03530",
-        "pdf_url": "https://arxiv.org/pdf/1611.03530",
+        "arxiv_id": "2412.10121",
+        "pdf_url": "https://arxiv.org/pdf/2412.10121",
         "source": "arxiv"
       }
     }

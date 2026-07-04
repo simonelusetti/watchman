@@ -154,11 +154,30 @@ def _extract_pdf_title(doc) -> str:
     return " ".join(title_parts[:10])
 
 
-def verify_pdf_content(pdf_path: Path, query_title: str, metadata: dict | None = None) -> tuple[bool, float]:
-    """Check the downloaded PDF actually contains the paper we asked for.
+def verify_pdf_content(
+    pdf_path: Path,
+    query_title: str,
+    metadata: dict | None = None,
+    lenient: bool = False,
+) -> tuple[bool, float]:
+    """Check that a PDF contains the paper we asked for.
 
-    Returns (passed, score). Hard identifiers (arxiv_id, doi) are checked first;
-    falls back to title similarity, then first-page word recall for scanned PDFs.
+    Returns (passed, score).
+
+    Two modes:
+      strict (default, lenient=False) — used during acquisition.
+        Title extraction is tried first; word recall on page 1 is used only when
+        the PDF yields no extractable title at all (e.g. scanned / image-only).
+        This keeps false-positive rates low: a downloaded PDF that merely mentions
+        the query title words somewhere on page 1 won't be accepted as a match.
+
+      lenient (lenient=True) — used during ingest of manually placed files.
+        Word recall is tried as a fallback even when a title was extracted but
+        scored below threshold.  Handles PDFs whose embedded title is garbage
+        (e.g. "Microsoft Word - ace08-evalplan.v1.2d") while the actual title
+        appears verbatim in the page-1 body text.
+
+    Hard identifiers (arxiv_id, doi) short-circuit both modes when present.
     Enable --fuzzy to also score with character-level SequenceMatcher.
     """
     try:
@@ -180,17 +199,27 @@ def verify_pdf_content(pdf_path: Path, query_title: str, metadata: dict | None =
 
         extracted = _extract_pdf_title(doc)
 
+        title_score = 0.0
         if extracted:
-            doc.close()
-            score = title_similarity(query_title, extracted)
+            title_score = title_similarity(query_title, extracted)
             if _USE_FUZZY:
                 fuzzy = difflib.SequenceMatcher(
                     None, normalise_title(query_title), normalise_title(extracted)
                 ).ratio()
-                score = max(score, fuzzy)
-            return score >= PDF_CONTENT_THRESHOLD, score
+                title_score = max(title_score, fuzzy)
+            if title_score >= PDF_CONTENT_THRESHOLD:
+                doc.close()
+                return True, title_score
+            if not lenient:
+                # Strict mode: trust the extracted title; don't fall through to
+                # page scan, which could produce false positives on downloaded PDFs.
+                doc.close()
+                return False, title_score
 
-        # Fallback: word recall on first page (scanned / metadata-free PDFs)
+        # Word recall on first page.
+        # Reached in two cases:
+        #   • no title could be extracted (both modes)
+        #   • title scored below threshold AND lenient=True (ingest mode)
         text        = doc[0].get_text()
         doc.close()
         text_words  = set(normalise_title(text).split())
@@ -198,7 +227,8 @@ def verify_pdf_content(pdf_path: Path, query_title: str, metadata: dict | None =
         if not query_words:
             return True, 1.0
         recall = len(query_words & text_words) / len(query_words)
-        return recall >= PDF_CONTENT_THRESHOLD, recall
+        score  = max(title_score, recall)
+        return score >= PDF_CONTENT_THRESHOLD, score
 
     except Exception as e:
         tqdm.write(f"  PDF read error: {e}")
