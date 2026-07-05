@@ -21,17 +21,20 @@ papers_bank/
 ├── papers/                 ← one {id}_summary.md per paper
 ├── pdfs/                   ← one {id}.pdf per paper
 ├── topics/                 ← concept-organised synthesis documents across papers
+├── presentations/          ← one {id}.md Obsidian Slides deck per paper, plus its figures/
 ├── tmp/                    ← staging area for freshly downloaded PDFs
 ├── scripts/
 │   ├── acquire.py          ← downloads PDFs from open-access sources
 │   ├── zotero_import.py      ← syncs a Zotero collection into the pipeline
-│   └── check.py            ← validates consistency + regenerates bank_index.md
+│   ├── check.py            ← validates consistency + regenerates bank_index.md
+│   └── extract_pages.py    ← renders PDF pages/crops to PNG for presentation decks
 └── reports/
     ├── acquire_report.json ← result of the last acquisition run
-    └── check_report.json   ← result of the last consistency check
+    ├── check_report.json   ← result of the last consistency check
+    └── extract_pages_report.json ← result of the last extract_pages run
 ```
 
-`papers/`, `pdfs/`, `topics/`, and `tmp/` are gitignored — only `.gitkeep` files are tracked to preserve directory structure.
+`papers/`, `pdfs/`, `topics/`, `presentations/`, and `tmp/` are gitignored — only `.gitkeep` files are tracked to preserve directory structure.
 
 ---
 
@@ -113,6 +116,12 @@ Triggered by: "create a topic file on X", "write a topic summary for Y", or the 
 The skill identifies all relevant papers in the bank, asks for confirmation if the topic boundary is ambiguous, reads the full summaries of selected papers, and writes `topics/{slug}.md`. The file is concept-organised — sections cover problems and methods, not individual papers — and closes with a summary table and a design-axes comparison. If a topic file for that area already exists, it asks whether to overwrite or create a new one.
 
 Topic files are not tracked by git.
+
+### Present
+
+Triggered by: "make a presentation on X", "turn this paper into slides", "make a deck for Y".
+
+The skill drafts an Obsidian Slides deck for one paper — plain markdown, slides separated by `---` — reading `papers/{id}_summary.md` for content and pulling real figures out of the PDF via `scripts/extract_pages.py` (page render → visual check → cropped render → visual check). Figures are embedded as sized Obsidian wikilinks so they fit the slide. Written to `presentations/{id}.md`; open it in Obsidian and run Start presentation. Not tracked by git.
 
 ### Audit
 

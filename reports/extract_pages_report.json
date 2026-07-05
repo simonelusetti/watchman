@@ -1,0 +1,24 @@
+{
+  "id": "attention_all_you_need",
+  "rendered_at": "2026-07-04T18:10:53.195961+00:00",
+  "dpi": 200,
+  "pdf_total_pages": 15,
+  "requested_pages": [
+    8
+  ],
+  "rendered": [
+    {
+      "page": 8,
+      "path": "presentations/attention_all_you_need/figures/page_8_table2_bleu.png",
+      "width": 1173,
+      "height": 539,
+      "crop": [
+        0.16,
+        0.085,
+        0.85,
+        0.33
+      ]
+    }
+  ],
+  "out_of_range": []
+}

@@ -3,12 +3,14 @@
 **/papers/**
 **/tmp/**
 **/topics/**
+**/presentations/**
 
 # But track .gitkeep files to preserve directory structure
 !**/pdfs/.gitkeep
 !**/papers/.gitkeep
 !**/tmp/.gitkeep
 !**/topics/.gitkeep
+!**/presentations/.gitkeep
 
 scripts/__pycache__/
 bank_index.md
