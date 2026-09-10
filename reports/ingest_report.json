@@ -1,26 +1,16 @@
 {
   "ok": [
-    "Extensive Error Analysis and a Learning-Based Evaluation of Medical Entity Recognition Systems to Approximate User Experience",
-    "WRF: Weighted Rouge-F1 Metric for Entity Recognition",
-    "Evaluating Sequence Labeling on the Basis of Information Content",
-    "Comparative Evaluation of Boundary-Relaxed Annotation for Entity Linking Performance",
-    "SemEval-2013 Task 9: Extraction of Drug-Drug Interactions from Biomedical Texts (DDIExtraction 2013)",
-    "Evaluating and Combining Named Entity Recognition Systems",
-    "A Human Subject Study of Named Entity Recognition (NER) in Conversational Music Recommendation Queries",
-    "Fine-Grained Error Analysis and Fair Evaluation of Labeled Spans",
-    "CoNLL#: Fine-grained Error Analysis and a Corrected Test Set for CoNLL-03 English",
-    "Annotation Errors and NER: A Study with OntoNotes 5.0",
-    "Semantic F1 Scores: Fair Evaluation Under Fuzzy Class Boundaries",
-    "Generalisation in Named Entity Recognition: A Quantitative Analysis",
-    "Familiarity: Better Evaluation of Zero-Shot Named Entity Recognition by Quantifying Label Shifts in Synthetic Training Data"
+    "A Logic for Expressing Log-Precision Transformers",
+    "Saturated Transformers are Constant-Depth Threshold Circuits"
   ],
-  "resolved": [
-    "Performance Measures for Information Extraction",
-    "The Automatic Content Extraction (ACE) Program - Tasks, Data, and Evaluation",
-    "Automatic Content Extraction 2008 Evaluation Plan (ACE08)",
-    "ETER: A New Metric for the Evaluation of Hierarchical Named Entity Recognition",
-    "Named Entity Recognition: Fallacies, Challenges and Opportunities"
+  "resolved": [],
+  "unrecognized": [
+    "understanding_spectral_bias_deep_learning",
+    "frequency_principle_fourier_analysis_sheds_light",
+    "convergence_rate_neural_networks_learned_functions",
+    "spectral_bias_neural_networks",
+    "spectrum_dependent_learning_curves_kernel_regression",
+    "spectral_bias_taskmodel_alignment_explain_generalization"
   ],
-  "unrecognized": [],
   "missing": []
 }

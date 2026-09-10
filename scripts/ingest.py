@@ -65,7 +65,7 @@ def _best_content_match(pdf: Path, candidates: list[dict]) -> tuple[dict | None,
     for entry in candidates:
         score = title_similarity(entry["query"], stem_words)
         if score < MANUAL_THRESHOLD:
-            _, score = verify_pdf_content(pdf, entry["query"])
+            _, score = verify_pdf_content(pdf, entry["query"], lenient=True)
         if score > best_score:
             best, best_score = entry, score
     return (best, best_score) if best_score >= MANUAL_THRESHOLD else (None, best_score)

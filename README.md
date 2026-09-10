@@ -95,7 +95,7 @@ All interactions go through the `papers-bank-librarian` skill. It always reads `
 
 Triggered by: titles, arXiv IDs, DOIs, a Zotero collection name, or a topic description.
 
-The skill identifies specific papers, checks for duplicates against `bank_index.md`, and **rewrites** `search_queue.json` with the new entries (if there are existing queued-but-unrun entries, it asks whether to overwrite or merge). It then tells you to run `acquire.py` (or `zotero_import.py` for Zotero collections). After delivering those instructions, it also suggests a topic file if the queue has a clear coherent theme.
+The skill identifies specific papers, checks for duplicates against `bank_index.md`, and **rewrites** `search_queue.json` with the new entries — by default, this overwrites any existing queued-but-unrun entries outright, no confirmation needed. Old entries are only preserved if you explicitly ask to add to / merge with / append to the existing queue. It then tells you to run `acquire.py` (or `zotero_import.py` for Zotero collections). After delivering those instructions, it also suggests a topic file if the queue has a clear coherent theme.
 
 ### Catalogue
 

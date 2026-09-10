@@ -84,7 +84,7 @@ ACADEMIC_DOMAINS = _cfg.get("academic_domains") or _DEFAULT_DOMAINS
 
 HEADERS = {"User-Agent": "paper-acquire/1.0 (research pipeline; contact via github)"}
 
-TITLE_SIMILARITY_THRESHOLD = 0.80  # filters source metadata hits before downloading
+TITLE_SIMILARITY_THRESHOLD = 0.90  # filters source metadata hits before downloading — raised from 0.80 after two wrong-paper matches slipped through at 0.80/0.833 recall (AMIL, ILDAE vs. the actually-queried papers)
 PDF_CONTENT_THRESHOLD      = 0.75  # filters downloaded PDFs; lower because text extraction is noisier than metadata
 
 _USE_FUZZY = False  # enabled by --fuzzy; adds character-level SequenceMatcher score alongside word recall
@@ -335,11 +335,15 @@ def try_dblp(paper: dict) -> dict | None:
             headers=HEADERS,
         )
         r.raise_for_status()
+        data = r.json()
     except Exception as e:
+        # Covers connection failures AND a 2xx response with a non-JSON body
+        # (rate-limit/maintenance page, empty body) — either way, this source
+        # didn't find it; don't let it take down the whole acquisition run.
         tqdm.write(f"  DBLP request failed: {e}")
         return None
 
-    for hit in (r.json().get("result", {}).get("hits", {}).get("hit") or []):
+    for hit in (data.get("result", {}).get("hits", {}).get("hit") or []):
         info  = hit.get("info", {})
         score = title_similarity(paper["title"], info.get("title", ""))
         if score < TITLE_SIMILARITY_THRESHOLD:
@@ -384,15 +388,26 @@ def try_openalex(paper: dict) -> dict | None:
 
     # DOI fast path — direct lookup, no title matching needed
     if paper.get("doi"):
-        r = requests.get(f"{OA_BASE}/doi:{paper['doi']}", params=params, timeout=10)
-        if r.ok:
-            return _oa_parse(r.json())
+        try:
+            r = requests.get(f"{OA_BASE}/doi:{paper['doi']}", params=params, timeout=10)
+            if r.ok:
+                return _oa_parse(r.json())
+        except Exception as e:
+            # Connection failure or a non-JSON body on a 2xx response — fall
+            # through to the title search rather than crashing the run.
+            tqdm.write(f"  OpenAlex DOI lookup failed: {e}")
 
     # Title search
-    r = requests.get(OA_BASE, params={**params, "search": paper["title"], "per_page": 3}, timeout=10)
-    if not r.ok:
+    try:
+        r = requests.get(OA_BASE, params={**params, "search": paper["title"], "per_page": 3}, timeout=10)
+        if not r.ok:
+            return None
+        results = r.json().get("results", [])
+    except Exception as e:
+        tqdm.write(f"  OpenAlex request failed: {e}")
         return None
-    for item in r.json().get("results", []):
+
+    for item in results:
         score = title_similarity(paper["title"], item.get("title", ""))
         if score >= TITLE_SIMILARITY_THRESHOLD:
             return _oa_parse(item)
@@ -446,11 +461,13 @@ def try_europepmc(paper: dict) -> dict | None:
             headers=HEADERS,
         )
         r.raise_for_status()
+        data = r.json()
     except Exception as e:
+        # Covers connection failures AND a 2xx response with a non-JSON body.
         tqdm.write(f"  Europe PMC request failed: {e}")
         return None
 
-    for item in r.json().get("resultList", {}).get("result", []):
+    for item in data.get("resultList", {}).get("result", []):
         score = title_similarity(paper["title"], item.get("title", ""))
         if score < TITLE_SIMILARITY_THRESHOLD:
             continue
@@ -635,7 +652,16 @@ def acquire(queue: list) -> list:
         had_paywall = False
 
         for source_fn in SOURCES:
-            metadata = source_fn(paper)
+            try:
+                metadata = source_fn(paper)
+            except Exception as e:
+                # Last-resort safety net: a source function should already handle
+                # its own network/parsing failures and return None, but if one
+                # doesn't (e.g. an unanticipated response shape), don't let it
+                # crash the whole batch and discard every other paper's results —
+                # skip to the next source instead.
+                tqdm.write(f"  {source_fn.__name__} raised {type(e).__name__}: {e}")
+                continue
             if not metadata:
                 continue
 
