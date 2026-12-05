@@ -63,6 +63,31 @@ organised around the user's own research proposals rather than around the litera
 Both are substantial and worth keeping — `token_hardness` in particular is a careful piece
 of work with an explicit analytical/empirical distinction and a Bayes-error target.
 
+## Fourth batch (2026-12-05) — the former `Claude outputs/` folder
+
+That folder sat in the bank root and predated the topics rework (files dated Nov 15–19). It
+held three deep-research literature maps and a slide deck. All four are project documents,
+not library content, so the folder was removed and its contents moved here.
+
+| File | What it is |
+|---|---|
+| `pruning_theory_literature_map.md` | Four strands for structure-aware second-order pruning, framed as what the project "cannot claim novelty for" — 249 lines |
+| `semantic_partitioning_literature_map.md` | Five literatures that surround semantic partitioning "without touching it"; argues the combination is unexplored — 102 lines |
+| `theory_for_invariant_kept_sets.md` | 22 papers ranked by leverage on the smallest-sufficient-invariant-K problem, organised by the project's Q1–Q7 — 58 lines |
+| `research_overview_slides_liris.pdf` | "Entities, distant supervision and text encoders", 16 slides, LIRIS Lyon visit |
+
+All three maps were written **from abstracts**, with per-claim evidence markers (`[full]`,
+`[abs]`, `[rec]`, `[inf]`) and explicit caveats that almost nothing was read in full. Treat
+their result sentences as leads, not as established facts — several say so in their own text.
+
+`READING_LIST.md` extracts the **141 arXiv ids they cite that are not in the bank**, with a
+suggested acquisition order. That file is the actionable residue of this batch.
+
+Library-facing material harvested from them so far:
+`topics/causality/invariance_and_distribution_generalization.md`, written from the 21
+in-bank papers the invariant-kept-sets map cites. The pruning map's 27 in-bank papers remain
+unwritten and would open the currently empty `efficiency` domain.
+
 ## Notes
 
 - The `papers:` frontmatter lists were left intact, so these stay traceable to bank
