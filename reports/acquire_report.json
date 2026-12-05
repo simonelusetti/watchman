@@ -1,43 +1,135 @@
 {
   "results": [
     {
-      "query": "The Parallelism Tradeoff: Limitations of Log-Precision Transformers",
-      "status": "already_in_bank",
-      "existing_id": "parallelism_tradeoff_limitations_logprecision_transformers"
-    },
-    {
-      "query": "A Logic for Expressing Log-Precision Transformers",
+      "query": "MANCE: Manifold Aware Concept Erasure",
       "status": "found",
-      "pdf": "tmp/logic_expressing_logprecision_transformers.pdf",
+      "pdf": "tmp/mance_manifold_aware_concept_erasure.pdf",
       "content_score": 1.0,
       "metadata": {
-        "title": "A Logic for Expressing Log-Precision Transformers",
+        "title": "MANCE: Manifold Aware Concept Erasure",
         "authors": [],
         "year": null,
         "venue": "arXiv",
         "abstract": "",
-        "arxiv_id": "2210.02671",
-        "pdf_url": "https://arxiv.org/pdf/2210.02671",
+        "arxiv_id": "2607.03973",
+        "pdf_url": "https://arxiv.org/pdf/2607.03973",
         "source": "arxiv"
       }
     },
     {
-      "query": "Saturated Transformers are Constant-Depth Threshold Circuits",
+      "query": "MUtE: A Dual Framework for Concept Erasure and Counterfactual Interventions",
       "status": "found",
-      "pdf": "tmp/saturated_transformers_constantdepth_threshold_circuits.pdf",
+      "pdf": "tmp/mute_dual_framework_concept_erasure_counterfactual.pdf",
       "content_score": 1.0,
       "metadata": {
-        "title": "Saturated Transformers are Constant-Depth Threshold Circuits",
-        "authors": [
-          "William Merrill",
-          "Ashish Sabharwal",
-          "Noah A. Smith"
-        ],
-        "year": 2021,
+        "title": "MUtE: A Dual Framework for Concept Erasure and Counterfactual Interventions",
+        "authors": [],
+        "year": null,
         "venue": "arXiv",
-        "abstract": "Transformers have become a standard neural network architecture for many NLP problems, motivating theoretical analysis of their power in terms of formal languages. Recent work has shown that transformers with hard attention are quite limited in power (Hahn, 2020), as they can be simulated by constant-depth AND/OR circuits (Hao et al. 2021). However, hard attention is a strong assumption, which may complicate the relevance of these results in practice. In this work, we analyze the circuit complexity of transformers with saturated attention: a generalization of hard attention that more closely captures the attention patterns learnable in practical transformers. We first show that saturated transformers transcend the known limitations of hard-attention transformers. We then prove saturated transformers with floating-point values can be simulated by constant-depth threshold circuits, giving the class $\\mathsf{TC}^0$ as an upper bound on the formal languages they recognize.",
-        "arxiv_id": "2106.16213",
-        "pdf_url": "https://arxiv.org/pdf/2106.16213v3",
+        "abstract": "",
+        "arxiv_id": "2609.11253",
+        "pdf_url": "https://arxiv.org/pdf/2609.11253",
+        "source": "arxiv"
+      }
+    },
+    {
+      "query": "Nonlinear Concept Erasure: a Density Matching Approach",
+      "status": "found",
+      "pdf": "tmp/nonlinear_concept_erasure_density_matching_approach.pdf",
+      "content_score": 1.0,
+      "metadata": {
+        "title": "Nonlinear Concept Erasure: a Density Matching Approach",
+        "authors": [],
+        "year": null,
+        "venue": "arXiv",
+        "abstract": "",
+        "arxiv_id": "2507.12341",
+        "pdf_url": "https://arxiv.org/pdf/2507.12341",
+        "source": "arxiv"
+      }
+    },
+    {
+      "query": "Improving Causal Interventions in Amnesic Probing with Mean Projection or LEACE",
+      "status": "found",
+      "pdf": "tmp/improving_causal_interventions_amnesic_probing_mean.pdf",
+      "content_score": 1.0,
+      "metadata": {
+        "title": "Improving Causal Interventions in Amnesic Probing with Mean Projection or LEACE",
+        "authors": [],
+        "year": null,
+        "venue": "arXiv",
+        "abstract": "",
+        "arxiv_id": "2506.11673",
+        "pdf_url": "https://arxiv.org/pdf/2506.11673",
+        "source": "arxiv"
+      }
+    },
+    {
+      "query": "Erasing the Wrong Thing: Conditional Attribute Leakage and Concept Erasure in Shared Foundation-Model Embeddings",
+      "status": "found",
+      "pdf": "tmp/erasing_wrong_thing_conditional_attribute_leakage.pdf",
+      "content_score": 1.0,
+      "metadata": {
+        "title": "Erasing the Wrong Thing: Conditional Attribute Leakage and Concept Erasure in Shared Foundation-Model Embeddings",
+        "authors": [
+          "Haijun He",
+          "Fei Li",
+          "Donghong Ji",
+          "Junjun He"
+        ],
+        "year": 2026,
+        "venue": "arXiv",
+        "abstract": "Medical-image embeddings are increasingly shared in place of raw images for authorized downstream tasks, yet they may reveal sensitive attributes. Standard concept-erasure methods target population-level guardedness. However, we prove that, when binary task and sensitive labels are associated, global and task-conditional linear guardedness cannot both hold while a nonzero linear task signal is preserved, so global erasure must either eliminate that signal or retain task-conditional linear leakage. We further show how global erasure affects linear readers' discrimination between positive and negative samples with different sensitive attributes, deriving an approximate closed-form prediction of its utility cost from pre-erasure statistics. Motivated by this conflict, we introduce Task-Conditional LEACE (TC-LEACE), a closed-form variant of LEACE that enforces linear guardedness within each task stratum of its fitting data. We evaluate four vision foundation models on 85 CelebA attribute pairs spanning a broad range of associations. After LEACE, conditional leakage persists across all four encoders, the discrepancy between marginal and conditional audits increases with association strength, and predicted utility costs track observed losses. We then examine hospital chest radiographs using three foundation models, including two biomedical models, in which chest-tube status is strongly associated with diagnosis. Although a marginal attack on LEACE-erased embeddings underperforms a diagnosis-only reference, chest-tube status remains detectable within diagnosis strata. TC-LEACE recovers most of LEACE's linear task-utility loss while keeping task-conditional leakage within a prespecified margin of LEACE's.",
+        "arxiv_id": "2611.25640",
+        "pdf_url": "https://arxiv.org/pdf/2611.25640v1",
+        "source": "arxiv"
+      }
+    },
+    {
+      "query": "Model Alignment Search",
+      "status": "found",
+      "pdf": "tmp/model_alignment_search.pdf",
+      "content_score": 1.0,
+      "metadata": {
+        "title": "Model Alignment Search",
+        "authors": [],
+        "year": null,
+        "venue": "arXiv",
+        "abstract": "",
+        "arxiv_id": "2501.06164",
+        "pdf_url": "https://arxiv.org/pdf/2501.06164",
+        "source": "arxiv"
+      }
+    },
+    {
+      "query": "The Geometry of BERT",
+      "status": "found",
+      "pdf": "tmp/geometry_bert.pdf",
+      "content_score": 1.0,
+      "metadata": {
+        "title": "The Geometry of BERT",
+        "authors": [],
+        "year": null,
+        "venue": "arXiv",
+        "abstract": "",
+        "arxiv_id": "2502.12033",
+        "pdf_url": "https://arxiv.org/pdf/2502.12033",
+        "source": "arxiv"
+      }
+    },
+    {
+      "query": "When Attribution Patching Lies: Diagnosis and a Second-Order Correction",
+      "status": "found",
+      "pdf": "tmp/attribution_patching_lies_diagnosis_secondorder_correction.pdf",
+      "content_score": 1.0,
+      "metadata": {
+        "title": "When Attribution Patching Lies: Diagnosis and a Second-Order Correction",
+        "authors": [],
+        "year": null,
+        "venue": "arXiv",
+        "abstract": "",
+        "arxiv_id": "2606.09899",
+        "pdf_url": "https://arxiv.org/pdf/2606.09899",
         "source": "arxiv"
       }
     }

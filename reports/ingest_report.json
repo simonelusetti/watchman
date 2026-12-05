@@ -1,16 +1,15 @@
 {
   "ok": [
-    "A Logic for Expressing Log-Precision Transformers",
-    "Saturated Transformers are Constant-Depth Threshold Circuits"
+    "MANCE: Manifold Aware Concept Erasure",
+    "MUtE: A Dual Framework for Concept Erasure and Counterfactual Interventions",
+    "Nonlinear Concept Erasure: a Density Matching Approach",
+    "Improving Causal Interventions in Amnesic Probing with Mean Projection or LEACE",
+    "Erasing the Wrong Thing: Conditional Attribute Leakage and Concept Erasure in Shared Foundation-Model Embeddings",
+    "Model Alignment Search",
+    "The Geometry of BERT",
+    "When Attribution Patching Lies: Diagnosis and a Second-Order Correction"
   ],
   "resolved": [],
-  "unrecognized": [
-    "understanding_spectral_bias_deep_learning",
-    "frequency_principle_fourier_analysis_sheds_light",
-    "convergence_rate_neural_networks_learned_functions",
-    "spectral_bias_neural_networks",
-    "spectrum_dependent_learning_curves_kernel_regression",
-    "spectral_bias_taskmodel_alignment_explain_generalization"
-  ],
+  "unrecognized": [],
   "missing": []
 }

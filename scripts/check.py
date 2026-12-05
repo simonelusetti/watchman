@@ -50,6 +50,7 @@ PDFS    = ROOT / "pdfs"
 REPORTS = ROOT / "reports"
 REPORT  = REPORTS / "check_report.json"
 INDEX   = ROOT / "bank_index.md"
+TOPICS  = ROOT / "topics"
 
 REQUIRED_FIELDS = ["id", "title", "authors", "year", "venue", "tags",
                    "one_liner", "prominence", "related_ids", "pdf"]
@@ -250,6 +251,98 @@ def check_all(records: list[dict]) -> list[dict]:
                 f"pdfs/{stem}.pdf has no matching summary in papers/",
                 stem=stem, pdf=f"pdfs/{stem}.pdf"))
 
+    issues.extend(check_topics(known_ids))
+
+    return issues
+
+
+# ---------------------------------------------------------------------------
+# Topic tree checks
+#
+# The structure invariant: every topic lives at topics/<domain>/<subtopic>.md,
+# exactly one level deep, with a non-empty `papers:` list whose entries all
+# exist in the bank. Nothing at the topics/ root except _index.md.
+# ---------------------------------------------------------------------------
+
+def _topic_paper_ids(text: str) -> list[str]:
+    """Paper ids from a topic file's `papers:` frontmatter (inline or block list)."""
+    m = re.search(
+        r"^papers:\s*(\[[^\]]*\]|(?:[ \t]*\n(?:[ \t]*-[ \t]*\S+\n)+))", text, re.M
+    )
+    if not m:
+        return []
+    body = m.group(1)
+    if body.strip().startswith("["):
+        return [x.strip() for x in body.strip()[1:-1].split(",") if x.strip()]
+    return re.findall(r"-\s*(\S+)", body)
+
+
+def check_topics(known_ids: set[str]) -> list[dict]:
+    issues: list[dict] = []
+    if not TOPICS.exists():
+        return issues
+
+    for path in sorted(TOPICS.rglob("*.md")):
+        rel = path.relative_to(TOPICS).as_posix()
+
+        if path.name == "_index.md":
+            continue
+
+        # Depth: exactly one level (domain/subtopic.md).
+        # Root-level files are reported separately as topic_at_root.
+        if rel.count("/") > 1:
+            issues.append(issue("topic_depth", "warning",
+                f"topics/{rel} is nested too deeply "
+                f"(expected topics/<domain>/<subtopic>.md)", topic=rel))
+            continue
+        if rel.count("/") == 0:
+            continue
+
+        text = path.read_text(encoding="utf-8")
+
+        # slug must match the path
+        m = re.search(r"^slug:\s*(\S+)\s*$", text, re.M)
+        expected = rel[:-3]
+        if not m:
+            issues.append(issue("topic_slug_missing", "warning",
+                f"topics/{rel} has no slug field", topic=rel))
+        elif m.group(1) != expected:
+            issues.append(issue("topic_slug_mismatch", "warning",
+                f"topics/{rel} slug is '{m.group(1)}', expected '{expected}'",
+                topic=rel, slug=m.group(1), expected=expected))
+
+        # papers: non-empty, and every entry known to the bank
+        ids = [i for i in _topic_paper_ids(text) if i not in ("--", "")]
+        if not ids:
+            issues.append(issue("topic_no_papers", "warning",
+                f"topics/{rel} has an empty or missing papers: list", topic=rel))
+        for pid in ids:
+            if pid not in known_ids:
+                issues.append(issue("topic_broken_paper_id", "warning",
+                    f"topics/{rel} lists unknown paper id '{pid}'",
+                    topic=rel, paper=pid))
+
+        # relative links must resolve
+        for lm in re.finditer(r"\]\((\.{1,2}/[^)]+)\)", text):
+            target = (path.parent / lm.group(1)).resolve()
+            if not target.exists():
+                issues.append(issue("topic_broken_link", "warning",
+                    f"topics/{rel} has a broken relative link to {lm.group(1)}",
+                    topic=rel, link=lm.group(1)))
+
+        # unresolved placeholders (resolve_links.py not run)
+        for pm in re.finditer(r"\{\{(pdf|topic):[^}]+\}\}", text):
+            issues.append(issue("topic_unresolved_placeholder", "warning",
+                f"topics/{rel} has an unresolved placeholder {pm.group(0)} "
+                f"- run scripts/resolve_links.py", topic=rel))
+
+    # Nothing at the topics/ root except _index.md
+    for path in sorted(TOPICS.glob("*.md")):
+        if path.name != "_index.md":
+            issues.append(issue("topic_at_root", "warning",
+                f"topics/{path.name} sits at the root; topics belong in a domain folder",
+                topic=path.name))
+
     return issues
 
 
@@ -260,11 +353,23 @@ def check_all(records: list[dict]) -> list[dict]:
 def build_report(records: list[dict], issues: list[dict]) -> dict:
     errors   = [i for i in issues if i["severity"] == "error"]
     warnings = [i for i in issues if i["severity"] == "warning"]
+
+    topic_files, topic_papers = [], set()
+    if TOPICS.exists():
+        topic_files = [p for p in TOPICS.rglob("*.md") if p.name != "_index.md"]
+        for p in topic_files:
+            topic_papers.update(
+                i for i in _topic_paper_ids(p.read_text(encoding="utf-8"))
+                if i not in ("--", "")
+            )
+
     return {
         "checked_at": datetime.now(timezone.utc).isoformat(),
         "summary": {
             "total_summaries": len(records),
             "total_pdfs":      len(list(PDFS.glob("*.pdf"))) if PDFS.exists() else 0,
+            "total_topics":    len(topic_files),
+            "topic_papers":    len(topic_papers),
             "issue_count":     len(issues),
             "error_count":     len(errors),
             "warning_count":   len(warnings),
@@ -276,7 +381,9 @@ def build_report(records: list[dict], issues: list[dict]) -> dict:
 
 def print_report(report: dict) -> None:
     s   = report["summary"]
-    rows: list = [("summaries", s["total_summaries"], ""), ("PDFs", s["total_pdfs"], "")]
+    rows: list = [("summaries", s["total_summaries"], ""), ("PDFs", s["total_pdfs"], ""),
+                  ("topics", s.get("total_topics", 0),
+                   f"{s.get('topic_papers', 0)} papers covered")]
 
     if not s["clean"]:
         by_type: dict[str, list] = {}

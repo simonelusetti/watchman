@@ -15,12 +15,19 @@ Before classifying, non-canonical filenames are renamed to their slug
 (matched by content against the missing entries) and duplicate files
 (same slug) are deduplicated, keeping the largest.
 
+Files whose name is already slug-shaped (lowercase words joined by
+underscores, as acquire/ingest write them) are left over from earlier runs
+or deliberately named; they are matched by filename only, never by PDF
+content, so a leftover paper cannot be renamed onto an unrelated missing
+entry through a weak page-1 word overlap.
+
 Usage:
     python scripts/ingest.py
 """
 
 import importlib.util
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -53,18 +60,23 @@ ING_REPORT = REPORTS / "ingest_report.json"
 # Helpers
 # ---------------------------------------------------------------------------
 
-def _best_content_match(pdf: Path, candidates: list[dict]) -> tuple[dict | None, float]:
+CANONICAL_STEM = re.compile(r"^[a-z0-9]+(?:_[a-z0-9]+)*$")
+
+
+def _best_content_match(
+    pdf: Path, candidates: list[dict], allow_content: bool = True
+) -> tuple[dict | None, float]:
     """Match a manually placed PDF against missing entries.
 
     Tries filename word overlap first (fast, works for full-title stems like
     'Attention Is All You Need.pdf'). Falls back to PDF content only when the
-    filename score is insufficient.
+    filename score is insufficient and allow_content is True.
     """
     stem_words = pdf.stem.replace("_", " ").replace("-", " ")
     best, best_score = None, 0.0
     for entry in candidates:
         score = title_similarity(entry["query"], stem_words)
-        if score < MANUAL_THRESHOLD:
+        if score < MANUAL_THRESHOLD and allow_content:
             _, score = verify_pdf_content(pdf, entry["query"], lenient=True)
         if score > best_score:
             best, best_score = entry, score
@@ -97,7 +109,9 @@ def main() -> None:
     for pdf in sorted(TMP.glob("*.pdf")):
         if pdf.stem in found_slugs:
             continue  # acquire placed this, already canonical
-        entry, _ = _best_content_match(pdf, missing_entries)
+        # Slug-shaped names come from earlier runs: filename match only.
+        allow_content = not CANONICAL_STEM.match(pdf.stem)
+        entry, _ = _best_content_match(pdf, missing_entries, allow_content)
         if entry:
             canonical = slugify(entry["query"]) + ".pdf"
             if pdf.name != canonical:
