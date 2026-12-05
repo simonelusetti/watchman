@@ -1,5 +1,5 @@
 ---
-name: papers-bank-librarian
+name: watchman
 description: >
   Librarian agent for the papers_bank scientific literature pipeline. Invoke this skill
   for ANY interaction with the literature bank: adding papers by title, arXiv ID, DOI,

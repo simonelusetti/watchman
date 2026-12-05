@@ -6,7 +6,7 @@ A personal scientific literature bank. Flat structure — one summary file per p
 
 ## What it is
 
-A curated, queryable collection of scientific papers with math-forward summaries, structured frontmatter, and a local PDF archive. Managed through the `papers-bank-librarian` AI skill, which handles acquisition, cataloguing, search, topic synthesis, and maintenance.
+A curated, queryable collection of scientific papers with math-forward summaries, structured frontmatter, and a local PDF archive. Managed through the `watchman` AI skill, which handles acquisition, cataloguing, search, topic synthesis, and maintenance.
 
 ---
 
@@ -89,7 +89,7 @@ python scripts/zotero_import.py "My Collection"
 
 ## Skill actions
 
-All interactions go through the `papers-bank-librarian` skill. It always reads `bank_index.md` first for awareness before taking any action.
+All interactions go through the `watchman` skill. It always reads `bank_index.md` first for awareness before taking any action.
 
 ### Add papers
 
